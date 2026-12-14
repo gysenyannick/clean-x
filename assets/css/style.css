@@ -2382,3 +2382,5 @@ body.cookie-open .mobile-cta, body.cookie-open .to-top { display: none; }
 }
 
 .trusted--hero .trusted-row.loopt + .trusted-row.loopt { margin-top: 14px; }
+
+@media (min-width: 641px) and (prefers-reduced-motion: no-preference) { .trusted--hero .trusted-row.loopt { animation-duration: 100s; } }

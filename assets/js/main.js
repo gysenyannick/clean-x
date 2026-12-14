@@ -149,7 +149,7 @@
           rij.appendChild(kopie);
         });
       }
-      if (gsm && !rustig) rij.style.animationDuration = (groep.length * 7) + 's';
+      if (gsm && !rustig) rij.style.animationDuration = (groep.length * 11) + 's';
       rij.classList.add('loopt');
     });
   }
