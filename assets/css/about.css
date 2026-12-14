@@ -270,3 +270,91 @@
   box-shadow: 0 30px 55px -28px rgba(20,20,20,0.35);
 }
 .project-photo img { width: 100%; height: auto; display: block; }
+
+/* ===== Zelfde stijl als de startpagina ===== */
+.about-hero { align-items: center; justify-content: center; text-align: center; min-height: min(62svh, 520px); }
+.about-hero-media img { filter: grayscale(0.6) brightness(0.55); }
+.about-hero-media::after { background: linear-gradient(180deg, rgba(5,43,72,0.55), rgba(5,43,72,0.85)); }
+.about-hero-inner { padding-top: 96px; padding-bottom: 0; }
+.about-hero .about-hero-title { font-size: clamp(32px, 4.4vw, 54px); margin: 0 auto; text-wrap: balance; }
+.about-hero .x-label, .project-hero .x-label, .cta .x-label { color: #7fd0ff; }
+.cta-media img { filter: grayscale(1) brightness(0.45); }
+.cta-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,43,72,0.7), rgba(5,43,72,0.85)); }
+
+/* Over ons */
+.ov-sectie { background: #fff; color: #1a1a1a; padding: clamp(72px, 7vw, 96px) 0; }
+.ov-sectie--tint { background: #f5f8fb; }
+.ov-box { width: min(1140px, 100% - 40px); margin: 0 auto; }
+.ov-titel { font-family: var(--font-head); font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; line-height: 1.15; letter-spacing: -0.028em; margin-bottom: 24px; text-wrap: balance; }
+.ov-titel .accent { color: var(--blue); }
+.ov-titel--midden { text-align: center; margin-bottom: clamp(36px, 4vw, 52px); }
+.ov-verhaal { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 64px); align-items: stretch; }
+.ov-foto { position: relative; margin: 0; min-height: 420px; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 70px -40px rgba(7,60,100,0.45); }
+.ov-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.ov-tekst { align-self: center; }
+.ov-tekst p:not(.x-label) { font-size: 17px; line-height: 1.75; color: #3d4852; margin-bottom: 18px; text-wrap: pretty; }
+.ov-tekst .ov-slot { font-family: var(--font-head); font-size: 20px !important; font-weight: 800; color: #111 !important; margin: 26px 0 0; }
+.ov-waarden { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; }
+.ov-waarden li { background: #fff; border-radius: 16px; padding: 28px 22px; text-align: center; box-shadow: 0 2px 4px rgba(7,111,175,0.05), 0 22px 40px -28px rgba(7,111,175,0.45); }
+.ov-waarden span { width: 64px; height: 64px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 50%; background: #eaf6fd; }
+.ov-waarden svg { width: 30px; height: 30px; fill: none; stroke: var(--blue); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ov-waarden h3 { font-size: 16px; font-weight: 800; line-height: 1.35; margin-bottom: 8px; color: #111; }
+.ov-waarden p { font-size: 14px; line-height: 1.6; color: #5d6873; text-wrap: balance; }
+.ov-drie .route-titel { margin-bottom: clamp(36px, 4vw, 52px); }
+.ov-kolommen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; text-align: center; }
+.ov-kolommen > div { padding: 32px 24px; border-radius: 16px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24); }
+.ov-kolommen h3 { font-family: var(--font-head); font-size: 30px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+.ov-kolommen p { max-width: 260px; margin: 0 auto; font-size: 15px; line-height: 1.65; color: #fff; text-wrap: balance; }
+@media (max-width: 900px) {
+  .ov-verhaal { grid-template-columns: 1fr; }
+  .ov-foto { min-height: 300px; }
+  .ov-waarden { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ov-kolommen { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) { .ov-waarden { grid-template-columns: 1fr; } }
+
+/* Projecten: gecentreerde intro, gelijke kaarten */
+.about-narrow > .about-copy:only-child { text-align: center; text-wrap: balance; }
+.project-logo { aspect-ratio: auto; height: 210px; padding: 36px; }
+.project-logo img { width: 100%; height: 100%; }
+.project-hero { position: relative; overflow: hidden; background:
+  radial-gradient(circle at 10% 30%, rgba(255,255,255,0.05) 0 86px, rgba(255,255,255,0.14) 87px 88px, transparent 89px),
+  radial-gradient(circle at 90% 85%, rgba(255,255,255,0.05) 0 120px, rgba(255,255,255,0.14) 121px 122px, transparent 123px),
+  linear-gradient(135deg, #0a5585 0%, #063a60 60%, #052b48 100%); }
+.project-hero .about-hero-title { margin: 0 auto; font-size: clamp(30px, 4.4vw, 54px); text-wrap: balance; }
+.project-hero-sub { color: #c4dcee; }
+/* Laatste puntjes: titeltje in CTA, minder wit, rechte tekstblokken */
+.cta .x-label { font-size: 12px; margin: 0 auto 12px; }
+.about-block.section-pad:has(.about-copy:only-child) { padding-top: 64px; padding-bottom: 40px; }
+@media (min-width: 900px) {
+  .ov-tekst p:not(.x-label):not(.ov-slot), .project-detail .about-copy { text-align: justify; hyphens: auto; }
+}
+.ov-waarden { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ov-slot span { display: inline-block; }
+.project-photo img { max-height: 620px; object-fit: cover; }
+@media (max-width: 900px) { .ov-waarden { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .ov-sectie { padding: 52px 0; }
+  .ov-foto { min-height: 240px; }
+  .ov-tekst p:not(.x-label) { font-size: 16px; }
+  .ov-waarden { gap: 12px; }
+  .ov-waarden li { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; text-align: left; padding: 18px; }
+  .ov-waarden span { grid-row: span 2; width: 52px; height: 52px; margin: 0; }
+  .ov-waarden h3 { align-self: end; margin-bottom: 2px; }
+  .ov-waarden p { text-wrap: pretty; }
+  .ov-drie .route-titel span { display: block; }
+  .ov-kolommen { gap: 12px; }
+  .ov-kolommen > div { padding: 22px 20px; }
+  .about-hero { min-height: 380px !important; }
+  .about-hero .about-hero-title { font-size: 29px; }
+  .project-hero { padding: 110px 0 48px; }
+  .project-photo img { max-height: 420px; }
+  .about-block.section-pad { padding-top: 52px; padding-bottom: 52px; }
+}
+/* Twee woorden gecentreerd, en de privacytekst */
+.ov-kolommen { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin: 0 auto; }
+@media (max-width: 900px) { .ov-kolommen { grid-template-columns: 1fr; } }
+.juridisch h2 { font-size: 20px; font-weight: 800; margin: 34px 0 10px; color: #111; }
+.juridisch h2:first-child { margin-top: 0; }
+.juridisch p { font-size: 16px; line-height: 1.75; }
+.juridisch a { color: var(--blue-dim); text-decoration: underline; }

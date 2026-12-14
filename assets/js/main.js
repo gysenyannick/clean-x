@@ -62,29 +62,81 @@
     }, { passive: true });
   }
 
-  // Contact form — no backend, so build a pre-filled mailto: draft on submit.
+  // Contactformulier: verstuurt rechtstreeks naar de mailbox (via FormSubmit).
   var contactForm = document.getElementById('contactForm');
   if (contactForm) {
+    var ontvanger = 'info@clean-x.be';
+    var knop = contactForm.querySelector('button[type="submit"]');
+    var nota = contactForm.querySelector('.veld-nota');
+    var meld = function (tekst, soort) {
+      nota.textContent = tekst;
+      nota.className = 'veld-nota' + (soort ? ' veld-nota--' + soort : '');
+      nota.setAttribute('role', 'status');
+    };
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var data = new FormData(contactForm);
-      var lines = [
-        'Naam: ' + (data.get('name') || ''),
-        'Bedrijfsnaam: ' + (data.get('company') || ''),
-        'E-mail: ' + (data.get('email') || ''),
-        'Telefoonnummer: ' + (data.get('phone') || ''),
-        'Postcode locatie: ' + (data.get('postcode') || ''),
-        'Type voertuig(en): ' + (data.get('vehicles') || ''),
-        'Grootte wagenpark: ' + (data.get('fleetsize') || ''),
-        'Gewenste frequentie: ' + (data.get('frequency') || ''),
-        '',
-        'Overige informatie:',
-        (data.get('message') || '')
-      ];
-      var subject = encodeURIComponent('Contactformulier - CLEAN-X');
-      var body = encodeURIComponent(lines.join('\n'));
-      window.location.href = 'mailto:info@clean-x.be?subject=' + subject + '&body=' + body;
+      if (data.get('_honey')) return; // ingevuld door een spamrobot
+      var bericht = {
+        Naam: data.get('name') || '',
+        Bedrijf: data.get('company') || '',
+        email: data.get('email') || '',
+        Telefoon: data.get('phone') || '',
+        Dienst: data.get('service') || '',
+        Vraag: data.get('message') || ''
+      };
+      var onderwerp = 'Aanvraag via de website: ' + bericht.Dienst;
+      knop.disabled = true;
+      meld('Uw aanvraag wordt verstuurd…');
+      fetch('https://formsubmit.co/ajax/' + ontvanger, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.assign({ _subject: onderwerp, _template: 'table' }, bericht))
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (antwoord) {
+          if (String(antwoord.success) !== 'true') throw new Error(antwoord.message);
+          contactForm.reset();
+          meld('Bedankt, uw aanvraag is verstuurd. We nemen snel contact met u op.', 'goed');
+        })
+        .catch(function () {
+          // Lukt het niet, dan kan de bezoeker het ingevulde bericht zelf mailen.
+          var regels = Object.keys(bericht).map(function (k) { return k + ': ' + bericht[k]; });
+          var link = document.createElement('a');
+          link.href = 'mailto:' + ontvanger + '?subject=' + encodeURIComponent(onderwerp) + '&body=' + encodeURIComponent(regels.join('\n'));
+          link.textContent = 'mail uw aanvraag';
+          meld('Versturen lukte niet. Bel 0468 35 28 69 of ', 'fout');
+          nota.appendChild(link);
+          nota.appendChild(document.createTextNode('.'));
+        })
+        .then(function () { knop.disabled = false; });
     });
+  }
+
+  // Dienstkaart aangeklikt: die dienst staat al gekozen in het formulier.
+  var dienstKeuze = document.querySelector('#contactForm select[name="service"]');
+  if (dienstKeuze) {
+    document.querySelectorAll('.dienst-card').forEach(function (kaart) {
+      kaart.addEventListener('click', function () {
+        dienstKeuze.value = kaart.getAttribute('data-dienst') || kaart.querySelector('h3').textContent.trim();
+      });
+    });
+  }
+
+  // "Vertrouwd door": logo's lopen eindeloos door.
+  var logoRij = document.querySelector('.trusted--hero .trusted-row');
+  if (logoRij) {
+    var logos = Array.prototype.slice.call(logoRij.children);
+    // Vier keer dezelfde reeks, zodat er ook op brede schermen geen gat valt.
+    for (var k = 0; k < 3; k++) {
+      logos.forEach(function (li) {
+        var kopie = li.cloneNode(true);
+        kopie.setAttribute('aria-hidden', 'true');
+        kopie.querySelector('img').alt = '';
+        logoRij.appendChild(kopie);
+      });
+    }
+    logoRij.classList.add('loopt');
   }
 
   // Van drive-in animation, tied to scroll progress through the intro section.
@@ -99,16 +151,16 @@
 
       var tl = gsap.timeline({
         scrollTrigger: {
-          trigger: '.why',
-          start: isMobile ? 'top 60%' : 'top 75%',
-          end: isMobile ? 'top 30%' : 'top 30%',
+          trigger: '.why .intro-van-wrap',
+          start: 'top 100%',
+          end: 'top 65%',
           scrub: 0.6
         }
       });
 
       tl.fromTo(van,
         { xPercent: startX, y: 0 },
-        { xPercent: -2, y: 7, ease: 'power2.out', duration: 0.85 }
+        { xPercent: -2, y: 0, ease: 'power2.out', duration: 0.85 }
       ).to(van,
         { xPercent: 0, y: 0, ease: 'power1.out', duration: 0.15 }
       );
@@ -194,8 +246,4 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 5200);
   };
-  var cf = document.getElementById('contactForm');
-  if (cf) cf.addEventListener('submit', function () {
-    window.xgToast('Bedankt! Uw e-mailapp opent met een ingevuld bericht. Verstuur het en wij nemen snel contact op.');
-  });
 })();
