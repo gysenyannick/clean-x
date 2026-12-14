@@ -267,4 +267,40 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 5200);
   };
+
+  // Nette adresbalk: geen "index.html" of "#..." na een tik op een link.
+  if (location.protocol.indexOf('http') === 0) {
+    // Online kan ook ".html" weg, de lokale testserver heeft dat wel nodig.
+    var online = /(^|\.)clean-x\.be$/.test(location.hostname);
+    var kort = function (pad) {
+      pad = pad.replace(/index(\.html)?$/, '');
+      return online ? pad.replace(/\.html$/, '') : pad;
+    };
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var delen = a.getAttribute('href').match(/^([\w-]+)\.html(#.*)?$/);
+      if (!delen) return;
+      var hash = delen[2] && delen[2] !== '#top' ? delen[2] : '';
+      if (delen[1] === 'index') a.setAttribute('href', './' + hash);
+      else if (online) a.setAttribute('href', delen[1] + hash);
+    });
+    var schoon = function () { history.replaceState(history.state, '', kort(location.pathname) + location.search); };
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest('a');
+      if (!a || a.target === '_blank' || !a.hash) return;
+      if (a.host !== location.host || kort(a.pathname) !== kort(location.pathname)) return;
+      var doel = document.getElementById(a.hash.slice(1));
+      if (!doel) return;
+      e.preventDefault();
+      var hoe = reduceMotion ? 'auto' : 'smooth';
+      if (a.hash === '#top') window.scrollTo({ top: 0, behavior: hoe });
+      else doel.scrollIntoView({ behavior: hoe });
+    });
+    // Kom je van een andere pagina met "#...", dan eerst daarheen en dan opruimen.
+    window.addEventListener('load', function () {
+      var doel = location.hash && document.getElementById(location.hash.slice(1));
+      if (doel) doel.scrollIntoView();
+      schoon();
+    });
+  }
 })();
