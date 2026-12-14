@@ -186,7 +186,7 @@
   var quoteHref = document.getElementById('contact') ? '#contact' : 'index.html#contact';
   var mobileCta = document.createElement('div');
   mobileCta.className = 'mobile-cta';
-  mobileCta.innerHTML = '<a class="mc-call" href="tel:+32468352869">' + svgPhone + 'Bel ons</a><a class="mc-quote" href="' + quoteHref + '">Plan bezoek</a>';
+  mobileCta.innerHTML = '<a class="mc-call" href="tel:+32468352869">' + svgPhone + 'Bellen</a><a class="mc-quote" href="' + quoteHref + '">Plan bezoek</a>';
   document.body.appendChild(mobileCta);
 
   function onScrollExtras() {
@@ -194,10 +194,31 @@
     var p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
     bar.style.transform = 'scaleX(' + p + ')';
     toTop.classList.toggle('show', window.scrollY > 700);
-    mobileCta.classList.toggle('show', window.scrollY > 500 && !navMobile.classList.contains('open'));
+    // Bij het contactformulier en de voettekst staan nummer en knop er al.
+    var contact = document.getElementById('contact');
+    var bijContact = contact && contact.getBoundingClientRect().top < window.innerHeight * 0.75;
+    mobileCta.classList.toggle('show', window.scrollY > 500 && !bijContact && !navMobile.classList.contains('open'));
   }
   document.addEventListener('scroll', onScrollExtras, { passive: true });
   onScrollExtras();
+
+  // Cookiemelding, verdwijnt na een klik op Akkoord.
+  var akkoord = false;
+  try { akkoord = localStorage.getItem('cx-cookies') === 'ok'; } catch (e) {}
+  if (!akkoord) {
+    var melding = document.createElement('div');
+    melding.className = 'cookie-melding';
+    melding.setAttribute('role', 'region');
+    melding.setAttribute('aria-label', 'Cookies');
+    melding.innerHTML = '<p>Deze website gebruikt geen tracking- of advertentiecookies. <a href="privacy.html">Privacyverklaring</a></p><button type="button">Akkoord</button>';
+    melding.querySelector('button').addEventListener('click', function () {
+      try { localStorage.setItem('cx-cookies', 'ok'); } catch (e) {}
+      melding.remove();
+      document.body.classList.remove('cookie-open');
+    });
+    document.body.appendChild(melding);
+    document.body.classList.add('cookie-open');
+  }
 
   // Active nav link while scrolling through sections on the homepage.
   var spyLinks = [];
