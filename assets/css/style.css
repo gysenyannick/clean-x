@@ -2329,3 +2329,5 @@ footer::after { display: none; }
 .veld-privacy a { color: var(--blue-dim); text-decoration: underline; }
 .reach-form button:disabled { opacity: 0.6; cursor: progress; }
 .nav-mobile a.btn { justify-content: center; margin-top: 12px; color: #fff; border: 0; }
+/* VCA-gecertificeerd nooit op het streepje afbreken */
+.vca-title .accent { white-space: nowrap; }
