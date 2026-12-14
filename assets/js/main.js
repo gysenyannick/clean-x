@@ -297,10 +297,10 @@
       st.wordSpacing = (s * 0.08) + 'px';
       st.paddingRight = rand ? rand + 'px' : '';
     };
-    // Eerst alleen de letterafstand; lukt dat niet, dan ook een fractie smaller of kleiner.
+    // Eerst alleen de letterafstand; lukt dat niet, dan een fractie groter of kleiner. Het blok blijft even breed als de knoppen.
     var beste = null;
-    [0, -0.25, 0.25, -0.5, 0.5].some(function (maat) {
-      return [0, 6, 12, 18, 24, 30].some(function (rand) {
+    [0, -0.25, 0.25, -0.5, 0.5, -0.75, 0.75].some(function (maat) {
+      return [0, 6].some(function (rand) {
         return stappen.some(function (s) {
           zet(s, rand, maat);
           var deel = laatsteRegel(el) / (el.clientWidth - rand);
