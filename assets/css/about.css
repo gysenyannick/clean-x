@@ -358,3 +358,7 @@
 .juridisch h2:first-child { margin-top: 0; }
 .juridisch p { font-size: 16px; line-height: 1.75; }
 .juridisch a { color: var(--blue-dim); text-decoration: underline; }
+/* Over ons: rechte tekstblokken, ook op de gsm */
+@media (max-width: 899px) {
+  .ov-tekst p:not(.x-label):not(.ov-slot) { text-align: justify; hyphens: auto; }
+}

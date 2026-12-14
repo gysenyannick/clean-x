@@ -2367,3 +2367,7 @@ body.cookie-open .mobile-cta, body.cookie-open .to-top { display: none; }
 
 .samen, .sectors-heading .accent { white-space: nowrap; }
 @media (max-width: 640px) { .to-top { display: none; } }
+
+@media (max-width: 640px) {
+  .why .why-lead { text-align: justify; hyphens: auto; text-wrap: wrap; }
+}
