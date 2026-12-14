@@ -2381,3 +2381,9 @@ body.cookie-open .mobile-cta, body.cookie-open .to-top { display: none; }
   .trusted--hero .trusted-row.loopt .trusted-item { width: 100%; max-width: 96px; height: 38px; margin: 0; }
   .trusted--hero .trusted-row.loopt .trusted-item[aria-hidden="true"] { display: none; }
 }
+/* Tien merken op de gsm: rijen van 3, 4 en 3 */
+@media (max-width: 640px) {
+  .trusted--hero .trusted-row.loopt { grid-template-columns: repeat(12, 1fr); gap: 16px 8px; }
+  .trusted--hero .trusted-row.loopt .trusted-item { grid-column: span 4; max-width: 92px; }
+  .trusted--hero .trusted-row.loopt .trusted-item:nth-child(n+4):nth-child(-n+7) { grid-column: span 3; max-width: 72px; }
+}
