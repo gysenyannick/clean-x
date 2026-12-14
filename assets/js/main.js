@@ -127,16 +127,31 @@
   var logoRij = document.querySelector('.trusted--hero .trusted-row');
   if (logoRij) {
     var logos = Array.prototype.slice.call(logoRij.children);
-    // Vier keer dezelfde reeks, zodat er ook op brede schermen geen gat valt.
-    for (var k = 0; k < 3; k++) {
-      logos.forEach(function (li) {
-        var kopie = li.cloneNode(true);
-        kopie.setAttribute('aria-hidden', 'true');
-        kopie.querySelector('img').alt = '';
-        logoRij.appendChild(kopie);
-      });
-    }
-    logoRij.classList.add('loopt');
+    // Op de gsm drie rijen onder elkaar, op grotere schermen een lange band.
+    var gsm = window.matchMedia('(max-width: 640px)').matches;
+    var rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var groepen = gsm ? [logos.slice(0, 3), logos.slice(3, 7), logos.slice(7)] : [logos];
+    var vorige = logoRij;
+    groepen.forEach(function (groep, nr) {
+      var rij = logoRij;
+      if (nr) {
+        rij = logoRij.cloneNode(false);
+        vorige.parentNode.insertBefore(rij, vorige.nextSibling);
+        vorige = rij;
+      }
+      groep.forEach(function (li) { rij.appendChild(li); });
+      // Vier keer dezelfde reeks, zodat er geen gat valt.
+      for (var k = 0; k < 3; k++) {
+        groep.forEach(function (li) {
+          var kopie = li.cloneNode(true);
+          kopie.setAttribute('aria-hidden', 'true');
+          kopie.querySelector('img').alt = '';
+          rij.appendChild(kopie);
+        });
+      }
+      if (gsm && !rustig) rij.style.animationDuration = (groep.length * 7) + 's';
+      rij.classList.add('loopt');
+    });
   }
 
   // Van drive-in animation, tied to scroll progress through the intro section.

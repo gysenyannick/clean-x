@@ -2371,19 +2371,14 @@ body.cookie-open .mobile-cta, body.cookie-open .to-top { display: none; }
 @media (max-width: 640px) {
   .why .why-lead { text-align: justify; hyphens: auto; text-wrap: wrap; }
 }
-/* Vertrouwd door op de gsm: alle merken stil in 3 rijen van 3 */
+/* Vertrouwd door op de gsm: drie rijen die elk doorlopen */
 @media (max-width: 640px) {
-  .hero-inner { padding-top: 92px; padding-bottom: 20px; }
+  .hero-inner { padding-top: 128px; padding-bottom: 20px; }
   .trusted--hero { padding: 16px 0 22px; }
   .trusted--hero .trusted-label { margin-bottom: 14px; }
-  .trusted--hero .wrap:has(.loopt) { padding-left: 20px; padding-right: 20px; }
-  .trusted--hero .trusted-row.loopt { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; gap: 16px 12px; justify-items: center; align-items: center; animation: none; }
-  .trusted--hero .trusted-row.loopt .trusted-item { width: 100%; max-width: 96px; height: 38px; margin: 0; }
-  .trusted--hero .trusted-row.loopt .trusted-item[aria-hidden="true"] { display: none; }
+  .trusted--hero .trusted-row.loopt + .trusted-row.loopt { margin-top: 14px; }
+  .trusted--hero .trusted-row.loopt:nth-of-type(2) { animation-direction: reverse; }
+  .trusted--hero .trusted-row.loopt .trusted-item { height: 36px; }
 }
-/* Tien merken op de gsm: rijen van 3, 4 en 3 */
-@media (max-width: 640px) {
-  .trusted--hero .trusted-row.loopt { grid-template-columns: repeat(12, 1fr); gap: 16px 8px; }
-  .trusted--hero .trusted-row.loopt .trusted-item { grid-column: span 4; max-width: 92px; }
-  .trusted--hero .trusted-row.loopt .trusted-item:nth-child(n+4):nth-child(-n+7) { grid-column: span 3; max-width: 72px; }
-}
+
+.trusted--hero .trusted-row.loopt + .trusted-row.loopt { margin-top: 14px; }
