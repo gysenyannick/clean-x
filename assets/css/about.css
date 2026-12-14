@@ -362,3 +362,9 @@
 @media (max-width: 899px) {
   .ov-tekst p:not(.x-label):not(.ov-slot) { text-align: justify; hyphens: auto; }
 }
+/* Over ons: slotregel op een lijn, kaartteksten in evenwicht */
+@media (max-width: 900px) {
+  .ov-tekst .ov-slot { font-size: min(20px, calc((100vw - 40px) / 19.4)) !important; white-space: nowrap; }
+}
+@media (max-width: 640px) { .ov-waarden p { text-wrap: balance; } }
+@media (max-width: 359px) { .ov-titel { font-size: 26px; } }

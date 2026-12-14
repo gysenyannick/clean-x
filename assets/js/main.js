@@ -268,6 +268,63 @@
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 5200);
   };
 
+  // Tekstblokken als een mooi geheel: ook de laatste regel staat vol.
+  // De letterafstand schuift heel licht tot het precies uitkomt, op elke schermbreedte.
+  var blokken = document.querySelectorAll('.hero-sub, .why .why-lead, .ov-tekst p:not(.x-label):not(.ov-slot), .reach-intro, .project-detail .about-copy');
+  var laatsteRegel = function (el) {
+    var bereik = document.createRange();
+    bereik.selectNodeContents(el);
+    var stukken = Array.prototype.filter.call(bereik.getClientRects(), function (r) { return r.width > 0; });
+    var onder = Math.max.apply(null, stukken.map(function (r) { return r.bottom; }));
+    var regel = stukken.filter(function (r) { return r.bottom > onder - 6; });
+    return Math.max.apply(null, regel.map(function (r) { return r.right; })) - Math.min.apply(null, regel.map(function (r) { return r.left; }));
+  };
+  var vulBlok = function (el) {
+    var st = el.style;
+    st.textAlign = st.textAlignLast = st.letterSpacing = st.wordSpacing = st.paddingRight = st.textWrap = st.fontSize = '';
+    // Staan de regels al vast ingedeeld (brede schermen), dan niets doen.
+    var vast = el.querySelector('.regel');
+    if (vast && getComputedStyle(vast).display === 'block') return;
+    st.textAlign = 'justify';
+    st.textWrap = 'wrap';
+    st.hyphens = 'auto';
+    var stappen = [0];
+    for (var i = 1; i <= 30; i++) { stappen.push(i); if (i <= 14) stappen.push(-i); }
+    var basis = parseFloat(getComputedStyle(el).fontSize);
+    var zet = function (s, rand, maat) {
+      st.fontSize = maat ? (basis + maat) + 'px' : '';
+      st.letterSpacing = (s * 0.016) + 'px';
+      st.wordSpacing = (s * 0.08) + 'px';
+      st.paddingRight = rand ? rand + 'px' : '';
+    };
+    // Eerst alleen de letterafstand; lukt dat niet, dan ook een fractie smaller of kleiner.
+    var beste = null;
+    [0, -0.25, 0.25, -0.5, 0.5].some(function (maat) {
+      return [0, 6, 12, 18, 24, 30].some(function (rand) {
+        return stappen.some(function (s) {
+          zet(s, rand, maat);
+          var deel = laatsteRegel(el) / (el.clientWidth - rand);
+          if (!beste || deel > beste.deel + 0.005) beste = { deel: deel, s: s, rand: rand, maat: maat };
+          return deel >= 0.93;
+        });
+      });
+    });
+    zet(beste.s, beste.rand, beste.maat);
+    if (beste.deel >= 0.84) st.textAlignLast = 'justify';
+  };
+  if (blokken.length && document.createRange) {
+    var vulAlles = function () { Array.prototype.forEach.call(blokken, vulBlok); };
+    vulAlles();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(vulAlles);
+    var breedte = window.innerWidth, wachten;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === breedte) return;
+      breedte = window.innerWidth;
+      clearTimeout(wachten);
+      wachten = setTimeout(vulAlles, 150);
+    });
+  }
+
   // Nette adresbalk: geen "index.html" of "#..." na een tik op een link.
   if (location.protocol.indexOf('http') === 0) {
     // Online kan ook ".html" weg, de lokale testserver heeft dat wel nodig.
