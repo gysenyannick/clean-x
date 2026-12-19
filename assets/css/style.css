@@ -2402,3 +2402,18 @@ body.cookie-open .mobile-cta, body.cookie-open .to-top { display: none; }
   .hero-title { text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
   .hero { min-height: 0; }
 }
+
+/* Computer en tablet: hero in het midden, links en rechts gelijk */
+@media (min-width: 641px) {
+  .hero-inner { align-items: center; text-align: center; }
+  .hero-title, .hero-sub { width: 100%; margin-left: auto; margin-right: auto; }
+  .hero-title { max-width: none; text-shadow: 0 2px 18px rgba(0,0,0,0.45); }
+  .hero-title span:nth-child(2) { margin-left: auto; margin-right: auto; }
+  .hero-sub { max-width: 600px; color: rgba(255,255,255,0.86); }
+  .hero-ctas { justify-content: center; }
+  .hero-media::after {
+    background:
+      radial-gradient(ellipse 58% 56% at 50% 46%, rgba(10,14,18,0.6) 0%, rgba(10,14,18,0.3) 55%, rgba(10,14,18,0) 100%),
+      linear-gradient(180deg, rgba(10,14,18,0.45) 0%, rgba(10,14,18,0.3) 40%, rgba(10,14,18,0.45) 68%, rgba(10,14,18,0.85) 100%);
+  }
+}
