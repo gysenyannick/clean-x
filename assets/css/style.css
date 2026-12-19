@@ -2417,3 +2417,15 @@ body.cookie-open .mobile-cta, body.cookie-open .to-top { display: none; }
       linear-gradient(180deg, rgba(10,14,18,0.45) 0%, rgba(10,14,18,0.3) 40%, rgba(10,14,18,0.45) 68%, rgba(10,14,18,0.85) 100%);
   }
 }
+/* VCA-logo naast het nummer en onderaan */
+.nav-vca { height: 24px; width: auto; flex: 0 0 auto; margin-right: 4px; }
+.footer-vca { display: flex; justify-content: center; margin-top: 24px; }
+.footer-vca img { height: 42px; width: auto; }
+@media (max-width: 640px) { .nav-vca { height: 18px; margin-right: 0; } }
+@media (max-width: 359px) { .nav-vca { height: 15px; } .nav-cta { gap: 7px; } .nav-phone { padding: 0 8px; } }
+
+/* Knoppen iets breder dan de subtekst, allebei even breed */
+@media (min-width: 641px) {
+  .hero-ctas { width: 100%; max-width: 690px; flex-wrap: nowrap; }
+  .hero-ctas .btn { flex: 1 1 0; justify-content: center; }
+}
