@@ -56,7 +56,7 @@
     document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
   }
   var heroImg = document.querySelector('.hero-media img, .hero-media video');
-  if (heroImg) {
+  if (heroImg && !window.matchMedia('(max-width: 640px)').matches) {
     document.addEventListener('scroll', function () {
       var y = window.scrollY;
       if (y < window.innerHeight) {

@@ -2390,8 +2390,13 @@ body.cookie-open .mobile-cta, body.cookie-open .to-top { display: none; }
 
 /* Hero-video: dronebeelden, iets lichter dan de vroegere foto */
 .hero-media video { object-position: 50% 50%; filter: contrast(1.06) brightness(1.04) saturate(1.1); transform: scale(1.08); }
+/* Gsm: de video als beeldvlak (4:3) boven de titel, zodat er niets wezenlijks wegvalt */
 @media (max-width: 640px) {
+  .hero { background: #0a0e12; }
+  .hero-media { top: 64px; bottom: auto; height: 75vw; }
+  .hero-media video { transform: none; filter: contrast(1.06) brightness(1.06) saturate(1.1); }
   .hero-media::after {
-    background: linear-gradient(180deg, rgba(10,14,18,0.62) 0%, rgba(10,14,18,0.5) 35%, rgba(10,14,18,0.55) 65%, rgba(10,14,18,0.86) 100%);
+    background: linear-gradient(180deg, #0a0e12 0%, rgba(10,14,18,0) 12%, rgba(10,14,18,0) 66%, #0a0e12 100%);
   }
+  .hero-inner { justify-content: flex-start; padding-top: calc(64px + 75vw - 16px); }
 }
