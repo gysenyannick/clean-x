@@ -46,12 +46,15 @@
 
   var heroVideo = document.querySelector('.hero-media video');
   if (heroVideo) {
+    // Stille achtergrondvideo: altijd starten.
+    heroVideo.muted = true;
     var tryPlay = function () { heroVideo.play().catch(function () {}); };
     tryPlay();
     heroVideo.addEventListener('canplay', tryPlay, { once: true });
     heroVideo.addEventListener('loadeddata', tryPlay, { once: true });
+    // Sommige apps (en de spaarstand) starten pas na een eerste aanraking.
+    document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
   }
-
   var heroImg = document.querySelector('.hero-media img, .hero-media video');
   if (heroImg) {
     document.addEventListener('scroll', function () {
