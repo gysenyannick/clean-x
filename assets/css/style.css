@@ -2396,7 +2396,9 @@ body.cookie-open .mobile-cta, body.cookie-open .to-top { display: none; }
   .hero-media { top: 64px; bottom: auto; height: 75vw; }
   .hero-media video { transform: none; filter: contrast(1.06) brightness(1.06) saturate(1.1); }
   .hero-media::after {
-    background: linear-gradient(180deg, #0a0e12 0%, rgba(10,14,18,0) 12%, rgba(10,14,18,0) 52%, rgba(10,14,18,0.7) 80%, #0a0e12 100%);
+    background: linear-gradient(180deg, #0a0e12 0%, rgba(10,14,18,0) 12%, rgba(10,14,18,0) 40%, rgba(10,14,18,0.68) 68%, #0a0e12 94%);
   }
-  .hero-inner { justify-content: flex-start; padding-top: calc(64px + 75vw - 52px); }
+  .hero-inner { justify-content: flex-start; padding-top: calc(64px + 75vw - 112px); }
+  .hero-title { text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
+  .hero { min-height: 0; }
 }
